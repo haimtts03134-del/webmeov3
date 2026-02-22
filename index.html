@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Cat Shop</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <h1>🐱 CAT SHOP</h1>
+
+    <!-- Thanh search box -->
+    <div class="search-box" id="search">
+      <input type="text" id="search-input" placeholder="🔍 Tìm sản phẩm...">
+      <button onclick="searchItem()">Tìm</button>
+    </div>
+
+    <div class="cart-btn" onclick="openCart()">
+      🛒 Giỏ hàng (<span id="cart-count">0</span>)
+    </div>
+  </header>
+
+  <!-- ================= MENU ĐIỀU HƯỚNG ================= -->
+  <nav class="menu">
+    <a href="giaodien.html">Trang chủ</a>
+    <a href="#meo">Mèo cảnh</a>
+    <a href="#phukien">Phụ kiện</a>
+  </nav>
+<!-- GIỎ HÀNG -->
+<div class="popup cart-popup" id="cart">
+  <div class="popup-content">
+    <a href="javascript:void(0)" class="close" onclick="closeCart()">✖</a>
+    <h3>🛒 Giỏ hàng</h3>
+    <ul id="cart-list"></ul>
+    <strong>Tổng: <span id="cart-total">0</span> đ</strong>
+    <div class="actions">
+      <button onclick="clearCart()">Xóa</button>
+      <button class="buy" onclick="checkoutFromCart()">Thanh toán</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- THANH TOÁN -->
+<div class="popup cart-popup" id="checkout">
+  <div class="popup-content">
+    <a href="javascript:void(0)" class="close" onclick="closeCheckout()">✖</a>
+    <h3>Thanh toán</h3>
+    <p id="checkout-info"></p>
+    <form class="checkout-form">
+      <input placeholder="Họ tên" required>
+      <input placeholder="SĐT" required>
+      <input placeholder="Địa chỉ" required>
+      <button class="buy">Xác nhận</button>
+    </form>
+  </div>
+</div>
+<!-- ================= POPUP SẢN PHẨM ================= -->
+
+<!-- Mèo Ta -->
+<div id="meota" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="muop.jpg">
+<h3>Mèo Ta</h3>
+<ul class="info">
+<li>Tuổi thọ: 12–15 năm</li>
+<li>Cân nặng: 3–5 kg</li>
+</ul>
+<strong class="price">3.000.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Mèo Ta',3000000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Mèo Ta',3000000)">Mua ngay</button>
+</div>
+</div>
+</div>
+<!-- Mèo Mỹ -->
+<div id="meomy" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="meomy.jpg">
+<h3>Mèo Mỹ</h3>
+<ul class="info">
+<li>Tuổi thọ: 13–16 năm</li>
+<li>Cân nặng: 4–6 kg</li>
+</ul>
+<strong class="price">8.000.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Mèo Mỹ',8000000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Mèo Mỹ',8000000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Mèo Anh -->
+<div id="meoanh" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="meoanhlongngan.jpg">
+<h3>Mèo Anh lông ngắn</h3>
+<ul class="info">
+<li>Tuổi thọ: 12–16 năm</li>
+<li>Cân nặng: 4–7 kg</li>
+</ul>
+<strong class="price">9.000.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Mèo Anh lông ngắn',9000000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Mèo Anh lông ngắn',9000000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Mèo Ai Cập -->
+<div id="meoaicap" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="meoaicap.jpg">
+<h3>Mèo Ai Cập</h3>
+<ul class="info">
+<li>Tuổi thọ: 14–18 năm</li>
+<li>Cân nặng: 3–5 kg</li>
+</ul>
+<strong class="price">15.000.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Mèo Ai Cập',15000000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Mèo Ai Cập',15000000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Banh -->
+<div id="banh" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="banh.jpg">
+<h3>Banh đồ chơi</h3>
+<strong class="price">50.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Banh đồ chơi',50000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Banh đồ chơi',50000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Nhà mèo -->
+<div id="nhameo" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="nhameo.jpg">
+<h3>Nhà cho mèo</h3>
+<strong class="price">800.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Nhà cho mèo',800000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Nhà cho mèo',800000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Bàn cào -->
+<div id="bancao" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="bancao.jpg">
+<h3>Bàn cào móng</h3>
+<strong class="price">300.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Bàn cào móng',300000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Bàn cào móng',300000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+<!-- Thức ăn -->
+<div id="thucan" class="popup">
+<div class="popup-content">
+<a href="#" class="close">✖</a>
+<img src="doan.jpg">
+<h3>Thức ăn cho mèo</h3>
+<strong class="price">200.000 đ</strong>
+<div class="actions">
+<button onclick="addToCart('Thức ăn cho mèo',200000)">Thêm vào giỏ</button>
+<button class="buy" onclick="buyNow('Thức ăn cho mèo',200000)">Mua ngay</button>
+</div>
+</div>
+</div>
+
+  <!-- ================= MAIN ================= -->
+  <main class="container">
+
+    <!-- Mèo cảnh -->
+    <section id="meo">
+      <h2>Mèo cảnh</h2>
+      <div class="grid">
+        <a href="#meota" class="card"><img src="muop.jpg"><h3>Mèo Ta</h3></a>
+        <a href="#meomy" class="card"><img src="meomy.jpg"><h3>Mèo Mỹ</h3></a>
+        <a href="#meoanh" class="card"><img src="meoanhlongngan.jpg"><h3>Mèo Anh lông ngắn</h3></a>
+        <a href="#meoaicap" class="card"><img src="meoaicap.jpg"><h3>Mèo Ai Cập</h3></a>
+      </div>
+    </section>
+
+    <!-- Phụ kiện -->
+    <section id="phukien">
+      <h2>Phụ kiện cho mèo</h2>     
+      <div class="grid">
+        <a href="#banh" class="card"><img src="banh.jpg"><h3>Banh đồ chơi</h3></a>
+        <a href="#nhameo" class="card"><img src="nhameo.jpg"><h3>Nhà cho mèo</h3></a>
+        <a href="#bancao" class="card"><img src="bancao.jpg"><h3>Bàn cào móng</h3></a>
+        <a href="#thucan" class="card"><img src="doan.jpg"><h3>Thức ăn cho mèo</h3></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-info">
+      <p><strong>Địa chỉ:</strong> Quận 12, TP.HCM</p>
+      <p><strong>Email:</strong> CathouseQ12@cathouse.com</p>
+      <p><strong>SĐT:</strong> 0909 123 456</p>
+      <p><strong>Cam kết:</strong> Sản phẩm chính hãng, chăm sóc tận tâm cho thú cưng của bạn.</p>
+    </div>
+      <div class="footer-map">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123456789!2d106.65!3d10.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529abcd12345%3A0x123456789abcdef!2sQu%E1%BA%ADn%2012%2C%20TP.HCM!5e0!3m2!1svi!2s!4v1700000000000" 
+      width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+  </div>
+</footer>
+<!-- POPUP thêm giỏ hàng thành công -->
+<div id="add-success" class="popup">
+  <div class="popup-content">
+    <a href="javascript:void(0)" class="close" onclick="closeAddSuccess()">✖</a>
+    <h3>✅ Thêm vào giỏ hàng thành công!</h3>
+    <p>Sản phẩm đã được thêm vào giỏ hàng của bạn.</p>z
+  </div>
+</div>
+
+<!-- POPUP thanh toán thành công -->
+<div id="checkout-success" class="popup">
+  <div class="popup-content">
+    <a href="javascript:void(0)" class="close" onclick="closeCheckoutSuccess()">✖</a>
+    <h3>🎉 Thanh toán thành công!</h3>
+    <p>Đơn hàng của bạn đang được xử lý. Cảm ơn bạn đã mua sắm tại Cat Shop 🐱</p>
+  </div>
+</div>
+
+
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+  cart.push({name,price});
+  document.getElementById("cart-count").innerText=cart.length;
+  showAddSuccess(); // hiện popup thay vì alert
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById("cart").classList.add("active");
+}
+
+function closeCart(){
+  document.getElementById("cart").classList.remove("active");
+}
+
+function renderCart(){
+  let list=document.getElementById("cart-list");
+  let total=0;
+  list.innerHTML="";
+  cart.forEach(i=>{
+    total+=i.price;
+    let li=document.createElement("li");
+    li.textContent=i.name+" - "+i.price.toLocaleString()+" đ";
+    list.appendChild(li);
+  });
+  document.getElementById("cart-total").innerText=total.toLocaleString();
+}
+
+function clearCart(){
+  cart=[];
+  document.getElementById("cart-count").innerText=0;
+  renderCart();
+}
+
+// Khi bấm Mua ngay trong popup mèo
+function buyNow(name,price){
+  // đóng popup mèo nếu đang mở
+  document.querySelectorAll('.popup').forEach(p => p.classList.remove('active'));
+  
+  // hiển thị thông tin sản phẩm trong popup thanh toán
+  document.getElementById("checkout-info").innerText =
+    name+" - "+price.toLocaleString()+" đ";
+  
+  // mở popup thanh toán
+  document.getElementById("checkout").classList.add("active");
+}
+
+function closeCheckout(){
+  document.getElementById("checkout").classList.remove("active");
+}
+
+function checkoutFromCart(){
+  closeCart();
+  document.getElementById("checkout").classList.add("active");
+}
+
+/* Search box */
+function searchItem(){
+  let keyword = document.getElementById("search-input").value.toLowerCase();
+  let cards = document.querySelectorAll(".card h3");
+  let found = false;
+
+  cards.forEach(card=>{
+    if(card.innerText.toLowerCase().includes(keyword)){
+      card.parentElement.style.display="block";
+      found = true;
+    } else {
+      card.parentElement.style.display="none";
+    }
+  });
+
+  if(!found){
+    alert("Không tìm thấy sản phẩm phù hợp!");
+  }
+}
+
+// Mở popup thêm giỏ hàng thành công
+function showAddSuccess(){
+  document.getElementById("add-success").classList.add("active");
+  setTimeout(closeAddSuccess, 2000); // tự động đóng sau 2s
+}
+function closeAddSuccess(){
+  document.getElementById("add-success").classList.remove("active");
+}
+
+// Mở popup thanh toán thành công
+function showCheckoutSuccess(){
+  document.getElementById("checkout-success").classList.add("active");
+}
+function closeCheckoutSuccess(){
+  document.getElementById("checkout-success").classList.remove("active");
+}
+
+// Xử lý form thanh toán
+document.querySelector(".checkout-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  closeCheckout();
+  showCheckoutSuccess();
+});
+</script>
+
+</body>
+</html>
+
+
